@@ -1,0 +1,201 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap");
+
+@font-face {
+  font-family: 'MaPolice';
+  src: url('/fonts/MaPolice-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MaPolice';
+  src: url('/fonts/MaPolice-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Atmosphere: clair, lumineux, palette Next Level (violet/rose + jaune) */
+  --background: 255 33% 98%;
+  --foreground: 240 33% 12%;
+  --card: 255 40% 99%;
+  --card-foreground: 240 33% 12%;
+  --popover: 255 40% 100%;
+  --popover-foreground: 240 33% 12%;
+  --primary: 265 85% 57%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 48 100% 54%;
+  --secondary-foreground: 240 33% 10%;
+  --muted: 255 20% 94%;
+  --muted-foreground: 240 16% 40%;
+  --accent: 270 40% 95%;
+  --accent-foreground: 240 33% 16%;
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 258 22% 88%;
+  --input: 258 22% 88%;
+  --ring: 265 85% 57%;
+  --chart-1: 265 85% 57%;
+  --chart-2: 48 100% 54%;
+  --chart-3: 200 85% 50%;
+  --chart-4: 320 70% 58%;
+  --chart-5: 180 65% 48%;
+  --sidebar: 255 40% 99%;
+  --sidebar-foreground: 240 33% 12%;
+  --sidebar-primary: 265 85% 57%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 48 100% 54%;
+  --sidebar-accent-foreground: 240 33% 10%;
+  --sidebar-border: 258 22% 88%;
+  --sidebar-ring: 265 85% 57%;
+  --font-sans: "MaPolice", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-serif: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", "SFMono-Regular", Menlo, monospace;
+  --radius: 1rem;
+  --shadow: 0px 24px 80px rgba(122, 63, 255, 0.18);
+  --shadow-lg: 0px 32px 120px rgba(77, 35, 181, 0.16);
+  --shadow-md: 0px 18px 60px rgba(77, 35, 181, 0.12);
+  --shadow-sm: 0px 12px 32px rgba(77, 35, 181, 0.1);
+  --shadow-xl: 0px 40px 160px rgba(255, 193, 7, 0.16);
+  --shadow-xs: 0px 6px 18px rgba(35, 31, 64, 0.12);
+  --tracking-normal: 0em;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background: radial-gradient(circle at 18% 20%, rgba(122, 63, 255, 0.12), transparent 30%),
+      radial-gradient(circle at 82% 12%, rgba(255, 193, 7, 0.18), transparent 28%),
+      radial-gradient(circle at 48% 72%, rgba(121, 63, 255, 0.08), transparent 38%),
+      hsl(var(--background));
+  }
+}
+
+/* Accent text */
+.accent-text {
+  color: hsl(var(--primary));
+  font-weight: 700;
+}
+
+/* Fade in animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero and backdrop atmosphere */
+.halo {
+  position: absolute;
+  filter: blur(60px);
+  opacity: 0.8;
+  mix-blend-mode: screen;
+}
+
+.halo-primary {
+  background: radial-gradient(circle, rgba(122, 63, 255, 0.35) 0%, rgba(122, 63, 255, 0) 60%);
+}
+
+.halo-secondary {
+  background: radial-gradient(circle, rgba(255, 193, 7, 0.32) 0%, rgba(255, 193, 7, 0) 62%);
+}
+
+.halo-amber {
+  background: radial-gradient(circle, rgba(255, 149, 0, 0.28) 0%, rgba(255, 149, 0, 0) 60%);
+}
+
+.gradient-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 244, 255, 0.8) 40%, rgba(255, 255, 255, 0.65) 100%);
+  pointer-events: none;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(60, 40, 120, 0.08) 1px, transparent 0);
+  background-size: 22px 22px;
+  opacity: 0.2;
+  mask-image: radial-gradient(circle at 50% 30%, rgba(0, 0, 0, 0.22) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+@keyframes floatPulse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.glass {
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.5));
+  border: 1px solid hsla(var(--border), 0.7);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(16px);
+}
+
+.light-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0));
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.light-sweep:hover::after {
+  transform: translateX(120%);
+}
+
+/* Logo grid */
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 640px) {
+  .logo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
